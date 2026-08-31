@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Simulador Biotecnológico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="cabecera">
+        <div style="display: flex; align-items: center;">
+            <div id="logo-placeholder">LOGO</div>
+            <h1>Misión: Biotecnología</h1>
+        </div>
+       <button id="btn-musica" onclick="toggleMusica()">🎵 Música: OFF</button>
+    </header>
+
+    <div id="dashboard">
+        <div class="barra-contenedor">
+            <p>Salud Marina</p>
+            <div class="barra-fondo"><div id="barra-mar" class="barra-relleno azul" style="width: 30%;"></div></div>
+        </div>
+        <div class="barra-contenedor">
+            <p>Salud del Suelo</p>
+            <div class="barra-fondo"><div id="barra-suelo" class="barra-relleno marron" style="width: 30%;"></div></div>
+        </div>
+    </div>
+    
+    <div id="mensaje-feedback">¡Identifica la biotecnología correcta!</div>
+
+    <div class="zonas-container">
+        <div id="zona-mar" class="mapa mar">Océano Contaminado</div>
+        <div id="zona-suelo" class="mapa suelo">Desierto Estéril</div>
+    </div>
+    
+    <!-- Fichas -->
+    <div class="ficha" data-tipo="azul" style="left: 3%; top: 62vh;">Microalgas</div>
+    <div class="ficha" data-tipo="marron" style="left: 23%; top: 62vh;">Semillas Quinoa</div>
+    <div class="ficha" data-tipo="trampa" style="left: 43%; top: 62vh;">Pesticida Químico</div>
+    <div class="ficha" data-tipo="azul" style="left: 63%; top: 62vh;">Bacterias PET</div>
+    <div class="ficha" data-tipo="marron" style="left: 83%; top: 62vh;">Cactus Modif.</div>
+    
+    <div class="ficha" data-tipo="trampa" style="left: 3%; top: 73vh;">Fertilizante NPK</div>
+    <div class="ficha" data-tipo="azul" style="left: 23%; top: 73vh;">Levaduras Mar</div>
+    <div class="ficha" data-tipo="marron" style="left: 43%; top: 73vh;">Agave Fuerte</div>
+    <div class="ficha" data-tipo="trampa" style="left: 63%; top: 73vh;">Derrame Crudo</div>
+    <div class="ficha" data-tipo="azul" style="left: 83%; top: 73vh;">Esponjas Filtro</div>
+    
+    <div class="ficha" data-tipo="marron" style="left: 3%; top: 84vh;">Hongos Suelo</div>
+    <div class="ficha" data-tipo="trampa" style="left: 23%; top: 84vh;">Plástico Único</div>
+    <div class="ficha" data-tipo="azul" style="left: 43%; top: 84vh;">Algas Energía</div>
+    <div class="ficha" data-tipo="marron" style="left: 63%; top: 84vh;">Microbios T.</div>
+    <div class="ficha" data-tipo="trampa" style="left: 83%; top: 84vh;">Salinización</div>
+
+    <!-- Pantalla de Inicio -->
+    <div id="pantalla-inicio" class="modal-fondo">
+        <div class="modal-contenido">
+            <h2>¡Rescata el Ecosistema!</h2>
+            <p>Arrastra la biotecnología correcta a cada zona para recuperar la salud al 100%.</p>
+            <button onclick="iniciarJuego()">▶ Empezar a Jugar</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Fin de Juego -->
+    <div id="pantalla-fin" class="modal-fondo oculto">
+        <div class="modal-contenido">
+            <h2 id="titulo-fin">Fin del Juego</h2>
+            <p id="texto-fin">Resultado</p>
+            <button onclick="reiniciarJuego()">Volver a Jugar</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
